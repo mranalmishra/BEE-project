@@ -53,14 +53,27 @@ app.get('/', (req, res) => {
   });
 });
 
+const authRoutes = require('./routes/authRoutes');
+const notesRoutes = require('./routes/notesRoutes');
+const userRoutes = require('./routes/userRoutes');
+
 app.get('/api/health', (req, res) => {
   res.json({ success: true, timestamp: new Date().toISOString() });
 });
 
+app.get('/health', (req, res) => {
+  res.json({ success: true, timestamp: new Date().toISOString() });
+});
+
 // Mount Routes
-app.use('/api/auth', require('./routes/authRoutes'));
-app.use('/api/notes', require('./routes/notesRoutes'));
-app.use('/api/users', require('./routes/userRoutes'));
+app.use('/api/auth', authRoutes);
+app.use('/api/notes', notesRoutes);
+app.use('/api/users', userRoutes);
+
+// Compatibility mounts if a deployed client sets VITE_API_URL without /api
+app.use('/auth', authRoutes);
+app.use('/notes', notesRoutes);
+app.use('/users', userRoutes);
 
 // 404 Handler for undefined routes
 app.use((req, res, next) => {
