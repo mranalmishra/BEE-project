@@ -1,4 +1,5 @@
 {
+  "framework": null,
   "installCommand": "npm install --prefix BeeProjKushagar/client",
   "buildCommand": "npm run build --prefix BeeProjKushagar/client",
   "outputDirectory": "BeeProjKushagar/client/dist",
